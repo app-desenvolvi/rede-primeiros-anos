@@ -3,6 +3,7 @@
   'use strict';
 
   var CFG = window.REDE_CONFIG;
+  CFG.mensagens = CFG.mensagens || {};
   if (!CFG) { console.error('REDE_CONFIG não encontrado. Verifique assets/js/config.js.'); return; }
 
   /* ---------- utilitários ---------- */
@@ -138,17 +139,6 @@
     /* diretório de membros: só aparece quando houver nomes em config.js */
     var dir = $('diretorio');
     if (dir) dir.hidden = !lista.length;
-    var cta = $('parceiro-cta');
-    var tel = soDigitos(CFG.contatoRede && CFG.contatoRede.telefone);
-    if (cta) {
-      if (tel) {
-        cta.href = whatsapp(tel, (CFG.mensagens || {}).parceiro, '');
-        cta.target = '_blank';
-        cta.rel = 'noopener';
-      } else {
-        cta.hidden = true;
-      }
-    }
   }
 
   /* "Como cuidar": uma aba por parte da casa (config.orientacoes) */
@@ -216,6 +206,91 @@
     });
     alvo.innerHTML = buf;
     sec.hidden = false;
+  }
+
+  /* Formulário "Quero fazer parte": abre no rodapé e envia para a planilha da Rede (config.participar.api) */
+  function initParticipar() {
+    var cta = $('parceiro-cta'), dlg = $('dlg-parte'), form = $('parte-form');
+    var api = String((CFG.participar || {}).api || '').trim();
+    if (!cta || !dlg || !form) return;
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(api)) { cta.hidden = true; return; }
+    cta.hidden = false;
+    var btn = $('parte-enviar'), resumo = $('parte-resumo'), area = $('parte-area'), ok = $('parte-ok');
+    var textoBtn = btn.innerHTML;
+
+    function abrir() {
+      form.reset(); limparErros(); resumo.hidden = true;
+      area.hidden = false; ok.hidden = true;
+      btn.disabled = false; btn.innerHTML = textoBtn;
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      var p = form.querySelector('input[name="nome"]'); if (p) p.focus();
+    }
+    function fechar() { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+    cta.addEventListener('click', abrir);
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || (e.target.closest && e.target.closest('[data-fechar]'))) fechar();
+    });
+
+    // máscara do WhatsApp
+    var tel = form.elements.whatsapp;
+    tel.addEventListener('input', function () {
+      var n = soDigitos(tel.value).slice(0, 11);
+      tel.value = n.length > 10 ? '(' + n.slice(0, 2) + ') ' + n.slice(2, 7) + '-' + n.slice(7)
+        : n.length > 6 ? '(' + n.slice(0, 2) + ') ' + n.slice(2, 6) + '-' + n.slice(6)
+        : n.length > 2 ? '(' + n.slice(0, 2) + ') ' + n.slice(2) : n;
+    });
+
+    function limparErros() {
+      form.querySelectorAll('.tem-erro').forEach(function (el) { el.classList.remove('tem-erro'); });
+    }
+    function marcar(campos) {
+      campos.forEach(function (c) { var el = form.querySelector('[data-campo="' + c + '"]'); if (el) el.classList.add('tem-erro'); });
+      resumo.textContent = 'Confira os campos destacados.';
+      resumo.hidden = false;
+      var primeiro = form.querySelector('.tem-erro input, .tem-erro select, .tem-erro textarea');
+      if (primeiro) primeiro.focus();
+    }
+    function dados() {
+      var f = form.elements, d = {};
+      ['nome', 'email', 'whatsapp', 'cidade', 'uf', 'profissao', 'registro', 'tempo', 'trajetoria', 'contribuicao', 'redes', 'site']
+        .forEach(function (k) { d[k] = String(f[k].value || '').trim(); });
+      d.whatsapp = soDigitos(d.whatsapp);
+      d.aceite = !!f.aceite.checked;
+      return d;
+    }
+    function validar(d) {
+      var erros = [];
+      ['nome', 'cidade', 'uf', 'profissao', 'registro', 'tempo', 'trajetoria', 'contribuicao'].forEach(function (k) { if (!d[k]) erros.push(k); });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) erros.push('email');
+      if (!/^\d{10,11}$/.test(d.whatsapp)) erros.push('whatsapp');
+      if (!d.aceite) erros.push('aceite');
+      return erros;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      limparErros(); resumo.hidden = true;
+      var d = dados(), erros = validar(d);
+      if (erros.length) { marcar(erros); return; }
+      btn.disabled = true;
+      btn.innerHTML = '<span class="giro" aria-hidden="true"></span> Enviando...';
+      fetch(api, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ acao: 'participar', dados: d, origem: location.href })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) { area.hidden = true; ok.hidden = false; ok.focus(); return; }
+          if (res && res.campos && res.campos.length) marcar(res.campos);
+          else { resumo.textContent = (res && res.erro) || 'Não foi possível enviar agora. Tente de novo em alguns minutos.'; resumo.hidden = false; }
+          btn.disabled = false; btn.innerHTML = textoBtn;
+        })
+        .catch(function () {
+          resumo.textContent = 'Não foi possível enviar agora. Confira sua internet e tente de novo.';
+          resumo.hidden = false;
+          btn.disabled = false; btn.innerHTML = textoBtn;
+        });
+    });
   }
 
   /* links opcionais da configuração: vazio = o link não aparece */
@@ -578,6 +653,7 @@
     renderLinks();
     renderComo();
     renderNoticias();
+    initParticipar();
     renderContato();
     var ano = $('ano');
     if (ano) ano.textContent = new Date().getFullYear();

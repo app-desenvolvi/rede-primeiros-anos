@@ -620,3 +620,33 @@ html.intro-lock{overflow:hidden}
 .proposito p{font-size:19px;margin:0;max-width:900px}
 @media (max-width:820px){.crencas{grid-template-columns:1fr}.proposito{padding:22px}}
 .refs strong{font-weight:700;font-size:18px;color:var(--purple)}
+
+/* formulário "Quero fazer parte" */
+.dlg-parte{border:0;padding:0;border-radius:28px;width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--plum);box-shadow:0 30px 80px rgba(11,42,94,.35)}
+.dlg-parte::backdrop{background:rgba(11,42,94,.55)}
+.parte-caixa{position:relative;padding:32px}
+.parte-fechar{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--lilac);color:var(--plum);font-size:26px;line-height:1;cursor:pointer}
+.dlg-parte h2{font-size:clamp(24px,3vw,30px);padding-right:44px}
+.parte-dica{margin:8px 0 20px;font-size:16px;color:var(--muted)}
+.parte-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.parte-duas{display:grid;grid-template-columns:1fr 90px;gap:12px}
+.pc{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.pc-larga{grid-column:1/-1}
+.pc input,.pc select,.pc textarea{font:inherit;font-weight:400;font-size:16px;color:var(--plum);min-height:48px;padding:10px 14px;border:2px solid #CFD8EA;border-radius:14px;background:#fff;width:100%}
+.pc textarea{resize:vertical;min-height:110px}
+.pc input:focus,.pc select:focus,.pc textarea:focus{outline:none;border-color:var(--purple)}
+.pc .opc{font-weight:400;color:var(--muted)}
+.tem-erro input,.tem-erro select,.tem-erro textarea{border-color:#D63030}
+.parte-aceite{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:15px;line-height:1.45;cursor:pointer}
+.parte-aceite input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--purple)}
+.parte-aceite.tem-erro span{color:#D63030}
+.parte-erro{background:#FFDAD6;color:#8A1C1C;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:14px}
+.parte-isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.parte-enviar{width:100%}
+.parte-enviar[disabled]{opacity:.75;cursor:wait}
+.giro{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.parte-ok{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 8px}
+.parte-ok h2{padding:0}
+.parte-ok p{font-size:17px;max-width:46ch}
+@media (max-width:640px){.parte-caixa{padding:22px 18px}.parte-grid{grid-template-columns:1fr}}
