@@ -32,13 +32,12 @@ window.REDE_CONFIG = {
     primeiraInfancia: { id: 'ttJtRokJJIk', titulo: 'O que é Primeira Infância?', canal: 'Fundação Maria Cecilia Souto Vidigal' }
   },
 
-  /* Mensagem pré-preenchida do WhatsApp do botão "Quero fazer parte" */
-  mensagens: {
-    parceiro: 'Olá! Sou profissional e quero conhecer a Rede Primeiros Anos para fazer parte.'
+  /* Formulário "Quero fazer parte" (rodapé). Os cadastros vão para a planilha da Rede, com aviso por e-mail.
+     api: endereço do app da Web do Apps Script (termina em /exec). Vazio = o botão "Quero fazer parte" não aparece.
+     O código do Apps Script está em apps-script/FacaParte.gs. */
+  participar: {
+    api: 'https://script.google.com/macros/s/AKfycbzw9xmTcjxEUvljfORO7tAph1REMhQj9fZ1PtiXWTvXtwWE-O3Np2qjWKMd3TQ7Yq2h/exec'
   },
-
-  /* Contato da Rede para profissionais (seção "Faça parte"). WhatsApp com DDI+DDD, só números. */
-  contatoRede: { telefone: '5512992009404' },
 
   /* A Rede não tem unidades, equipe de atendimento nem depoimentos de famílias (isso é da DesenvolVi).
      As listas ficam vazias; "cidades" pode voltar como "onde a Rede está" quando houver membros nas cidades. */

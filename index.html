@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Rede Primeiros Anos","url":"https://redeprimeirosanos.com.br","logo":"https://redeprimeirosanos.com.br/assets/img/favicon-512.png"}
 </script>
@@ -419,7 +419,7 @@
     <div>
       <strong>Para profissionais: faça parte da Rede.</strong>
     </div>
-    <a class="btn btn-primary btn-sm" id="parceiro-cta" href="#faca-parte" data-evento="cta_parceiro">Quero fazer parte</a>
+    <button type="button" class="btn btn-primary btn-sm" id="parceiro-cta" aria-haspopup="dialog" data-evento="cta_parceiro" hidden>Quero fazer parte</button>
   </div>
   <div class="wrap">
     <img src="assets/img/logo-rede-sm.png" width="152" height="50" alt="Rede Primeiros Anos">
@@ -432,7 +432,44 @@
   </div>
 </footer>
 
-<script src="assets/js/config.js?v=4"></script>
-<script src="assets/js/app.js?v=5"></script>
+<!-- FORMULÁRIO "QUERO FAZER PARTE" (envia para a planilha da Rede; endereço em config.js › participar.api) -->
+<dialog class="dlg-parte" id="dlg-parte" aria-labelledby="parte-tit">
+  <div class="parte-caixa">
+    <button type="button" class="parte-fechar" data-fechar aria-label="Fechar">×</button>
+    <div id="parte-area">
+      <h2 id="parte-tit">Faça parte da Rede Primeiros Anos</h2>
+      <p class="parte-dica">Conte um pouco sobre você e o seu trabalho. A equipe da Rede lê cada cadastro e entra em contato.</p>
+      <form id="parte-form" novalidate autocomplete="on">
+        <div class="parte-erro" id="parte-resumo" role="alert" hidden></div>
+        <div class="parte-grid">
+          <label class="pc" data-campo="nome">Nome completo<input name="nome" maxlength="120" autocomplete="name" required></label>
+          <label class="pc" data-campo="email">E-mail<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+          <label class="pc" data-campo="whatsapp">WhatsApp<input name="whatsapp" type="tel" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000" autocomplete="tel-national" required></label>
+          <div class="parte-duas">
+            <label class="pc" data-campo="cidade">Cidade<input name="cidade" maxlength="80" autocomplete="address-level2" required></label>
+            <label class="pc pc-uf" data-campo="uf">UF<select name="uf" required><option value=""></option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></label>
+          </div>
+          <label class="pc pc-larga" data-campo="profissao">Profissão e especialidade<input name="profissao" maxlength="150" placeholder="Ex.: Nutricionista, especialista em nutrição materno-infantil" required></label>
+          <label class="pc" data-campo="registro">Registro profissional<input name="registro" maxlength="60" placeholder="Conselho e número. Ex.: CRN-3 12345" required></label>
+          <label class="pc" data-campo="tempo">Tempo de atuação<select name="tempo" required><option value="">Escolha...</option><option>Menos de 2 anos</option><option>De 2 a 5 anos</option><option>De 5 a 10 anos</option><option>Mais de 10 anos</option></select></label>
+          <label class="pc pc-larga" data-campo="trajetoria">Conte sua trajetória<textarea name="trajetoria" maxlength="1200" rows="4" placeholder="Formação, onde atua e com quem trabalha." required></textarea></label>
+          <label class="pc pc-larga" data-campo="contribuicao">Como você pode contribuir com a Rede?<textarea name="contribuicao" maxlength="1200" rows="4" placeholder="Conteúdos, rodas de conversa, ações, indicações..." required></textarea></label>
+          <label class="pc pc-larga" data-campo="redes">Instagram ou site <span class="opc">(opcional)</span><input name="redes" maxlength="150" placeholder="@seuperfil ou https://..."></label>
+        </div>
+        <div class="parte-isca" aria-hidden="true"><label>Não preencha este campo<input name="site" tabindex="-1" autocomplete="off"></label></div>
+        <label class="parte-aceite" data-campo="aceite"><input type="checkbox" name="aceite" required><span>Autorizo a Rede Primeiros Anos a guardar estes dados e a entrar em contato comigo sobre a participação na Rede (LGPD).</span></label>
+        <button class="btn btn-primary btn-lg parte-enviar" type="submit" id="parte-enviar">Enviar cadastro</button>
+      </form>
+    </div>
+    <div class="parte-ok" id="parte-ok" hidden tabindex="-1">
+      <h2>Recebemos o seu cadastro!</h2>
+      <p>Obrigado pelo interesse em fazer parte da Rede Primeiros Anos. A equipe vai ler o que você enviou e entrar em contato.</p>
+      <button type="button" class="btn btn-primary" data-fechar>Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/app.js?v=6"></script>
 </body>
 </html>
